@@ -1,0 +1,37 @@
+{
+  "name": "maven-codegen-helper",
+  "displayName": "Maven Codegen Helper",
+  "description": "Detects swagger-codegen-maven-plugin in pom.xml and offers to add build-helper-maven-plugin for IDE source path configuration.",
+  "version": "0.3.0",
+  "publisher": "mike-stock",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "workspaceContains:**/pom.xml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mavenCodegenHelper.checkProjects",
+        "title": "Maven Codegen Helper: Swagger codegen support for Maven projects."
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.3.0"
+  }
+}
